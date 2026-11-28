@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun Quiz | My Personal Website</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="logo">My Personal Website</div>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="dreams.html">Dreams</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="content">
+
+        <section class="hobbies-intro">
+            <p class="section-label">LET'S HAVE SOME FUN</p>
+            <h1 class="page-title">How Well Do You Know Me?</h1>
+            <p class="page-description">
+                Answer these fun questions and see your final score!
+            </p>
+        </section>
+
+        <section class="quiz-container">
+
+            <form id="quizForm">
+
+                <div class="quiz-question">
+                    <h2>1. What is my favorite game?</h2>
+                    <label><input type="radio" name="q1" value="a"> Basketball</label>
+                    <label><input type="radio" name="q1" value="b"> Billiards</label>
+                    <label><input type="radio" name="q1" value="c"> Mobile Legends (ML)</label>
+                </div>
+
+                <div class="quiz-question">
+                    <h2>2. Which page did I state that I love comic books?</h2>
+                    <label><input type="radio" name="q2" value="a"> Favorites</label>
+                    <label><input type="radio" name="q2" value="b"> Contact</label>
+                    <label><input type="radio" name="q2" value="c"> Dreams</label>
+                </div>
+
+                <div class="quiz-question">
+                    <h2>3. What do I want to be in the future?</h2>
+                    <label><input type="radio" name="q3" value="a"> Successful Networker</label>
+                    <label><input type="radio" name="q3" value="b"> Game Developer</label>
+                    <label><input type="radio" name="q3" value="c"> Web Developer</label>
+                </div>
+
+                <div class="quiz-question">
+                    <h2>4. What is my favorite music genre?</h2>
+                    <label><input type="radio" name="q4" value="a"> Pinoy Hiphop Trap</label>
+                    <label><input type="radio" name="q4" value="b"> Oldies</label>
+                    <label><input type="radio" name="q4" value="c"> Alternative Rock</label>
+                </div>
+
+                <div class="quiz-question">
+                    <h2>5. What is my favorite food?</h2>
+                    <label><input type="radio" name="q5" value="a"> Pares</label>
+                    <label><input type="radio" name="q5" value="b"> Palabok</label>
+                    <label><input type="radio" name="q5" value="c"> Pansit</label>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Submit Answers
+                </button>
+
+            </form>
+
+            <div id="quizResult" class="quiz-result"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Made with love and a little creativity.</p>
+        <p>&copy; 2026 My Personal Website. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const quizForm = document.getElementById("quizForm");
+        const quizResult = document.getElementById("quizResult");
+
+        quizForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const answers = {
+                q1: "b",
+                q2: "a",
+                q3: "c",
+                q4: "b",
+                q5: "a"
+            };
+
+            let score = 0;
+            let unanswered = 0;
+
+            for (let question in answers) {
+                const selected = quizForm.querySelector(
+                    'input[name="' + question + '"]:checked'
+                );
+
+                if (!selected) {
+                    unanswered++;
+                } else if (selected.value === answers[question]) {
+                    score++;
+                }
+            }
+
+            if (unanswered > 0) {
+                quizResult.textContent =
+                    "Please answer all the questions first.";
+                return;
+            }
+
+            quizResult.innerHTML =
+                "You scored <strong>" + score +
+                " out of 5!</strong><br>" +
+                (score === 5
+                    ? "Perfect score! Excellent work!"
+                    : "Thank you for taking the quiz!");
+
+            quizResult.style.display = "block";
+        });
+    </script>
+
+</body>
+</html>

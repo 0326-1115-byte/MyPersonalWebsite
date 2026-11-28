@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | My Personal Website</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="logo">My Personal Website</div>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="hobbies.html">Hobbies</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="dreams.html">Dreams</a>
+            <a href="contact.html" class="active">Contact</a>
+        </nav>
+    </header>
+
+    <main class="content">
+
+        <section class="hobbies-intro">
+            <p class="section-label">GET IN TOUCH</p>
+            <h1 class="page-title">Contact Me</h1>
+            <p class="page-description">
+                Have something to say? Feel free to leave a message!
+            </p>
+        </section>
+
+        <section class="contact-container">
+
+            <div class="contact-info">
+                <h2>Let's Connect!</h2>
+                <p>
+                    Thank you for visiting my personal website.
+                    You can use the form to send a message or simply
+                    explore the other pages to learn more about me.
+                </p>
+
+                <div class="contact-detail">
+                    <span>📧</span>
+                    <p>Email: jianangelomangiam@email.com</p>
+                </div>
+
+                <div class="contact-detail">
+                    <span>💬</span>
+                    <p>Feel free to share your thoughts!</p>
+                </div>
+
+                <div class="contact-detail">
+                    <span>🌐</span>
+                    <p>Thank you for stopping by!</p>
+                </div>
+            </div>
+
+            <form class="contact-form" action="#" method="post">
+
+                <h2>Send a Message</h2>
+
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" required>
+
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject"
+                       placeholder="Enter the subject" required>
+
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" rows="5"
+                          placeholder="Write your message here..."
+                          required></textarea>
+
+                <button type="submit" class="btn-primary">
+                    Send Message
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Made with love and a little creativity.</p>
+        <p>&copy; 2026 My Personal Website. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
